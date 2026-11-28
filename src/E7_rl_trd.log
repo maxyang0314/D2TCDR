@@ -21,7 +21,7 @@ Epoch=0, Batch=20, TailSamples=151, AlphaMean=0.5383, AlphaMin=0.0314, AlphaMax=
 Epoch=0, Batch=25, TailSamples=161, AlphaMean=0.5376, AlphaMin=0.0347, AlphaMax=0.9802, AlphaStd=0.2495, WeightMax=1.8357, Reward=-0.960229, Advantage=-0.002210, PolicyLoss=0.000108, GradNorm=0.000077, Tail_HR@10=0.1095, Overall_HR@10=0.0752, Popular_HR@10=0.0546, TailMeanHPR=0.5513, TailMeanF=0.1741, WeightDelta=0.00003736, TailMeanTRD=0.1359
 B3 Epoch=0, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 0
-start predicting:  2026-11-20 15:35:14.786350
+start predicting:  2026-11-20 16:45:09.386159
 Best Validation NDCG@10: 3.8725925609469414
 Epoch=1, Batch=1, TailSamples=152, AlphaMean=0.5568, AlphaMin=0.0101, AlphaMax=0.9726, AlphaStd=0.2391, WeightMax=1.8257, Reward=-0.950868, Advantage=0.006068, PolicyLoss=-0.000492, GradNorm=0.000476, Tail_HR@10=0.1058, Overall_HR@10=0.0791, Popular_HR@10=0.0637, TailMeanHPR=0.5477, TailMeanF=0.1679, WeightDelta=0.00005263, TailMeanTRD=0.1362
 Epoch=1, Batch=2, TailSamples=149, AlphaMean=0.5127, AlphaMin=0.0454, AlphaMax=0.9809, AlphaStd=0.2523, WeightMax=1.8362, Reward=-0.946241, Advantage=0.010485, PolicyLoss=-0.000457, GradNorm=0.000543, Tail_HR@10=0.1095, Overall_HR@10=0.0801, Popular_HR@10=0.0637, TailMeanHPR=0.4969, TailMeanF=0.1717, WeightDelta=0.00004672, TailMeanTRD=0.1431
@@ -34,7 +34,7 @@ Epoch=1, Batch=20, TailSamples=139, AlphaMean=0.5531, AlphaMin=0.0138, AlphaMax=
 Epoch=1, Batch=25, TailSamples=183, AlphaMean=0.5181, AlphaMin=0.0409, AlphaMax=0.9687, AlphaStd=0.2364, WeightMax=1.8259, Reward=-0.886817, Advantage=0.045989, PolicyLoss=-0.004384, GradNorm=0.000882, Tail_HR@10=0.0985, Overall_HR@10=0.1064, Popular_HR@10=0.1077, TailMeanHPR=0.5462, TailMeanF=0.1688, WeightDelta=0.00004795, TailMeanTRD=0.1367
 B3 Epoch=1, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 1
-start predicting:  2026-11-20 15:35:35.840438
+start predicting:  2026-11-20 16:45:33.482487
 Best Validation NDCG@10: 5.817827768623829
 Epoch=2, Batch=1, TailSamples=154, AlphaMean=0.5009, AlphaMin=0.0767, AlphaMax=0.9853, AlphaStd=0.2445, WeightMax=1.8267, Reward=-0.872359, Advantage=0.054244, PolicyLoss=-0.003101, GradNorm=0.002936, Tail_HR@10=0.0839, Overall_HR@10=0.1143, Popular_HR@10=0.1290, TailMeanHPR=0.5709, TailMeanF=0.1707, WeightDelta=0.00006294, TailMeanTRD=0.1466
 Epoch=2, Batch=2, TailSamples=142, AlphaMean=0.5375, AlphaMin=0.0638, AlphaMax=0.9729, AlphaStd=0.2294, WeightMax=1.8294, Reward=-0.846804, Advantage=0.078267, PolicyLoss=-0.008879, GradNorm=0.003425, Tail_HR@10=0.0876, Overall_HR@10=0.1240, Popular_HR@10=0.1411, TailMeanHPR=0.5682, TailMeanF=0.1722, WeightDelta=0.00007789, TailMeanTRD=0.1375
@@ -47,7 +47,7 @@ Epoch=2, Batch=20, TailSamples=167, AlphaMean=0.5367, AlphaMin=0.0745, AlphaMax=
 Epoch=2, Batch=25, TailSamples=148, AlphaMean=0.5169, AlphaMin=0.0398, AlphaMax=0.9943, AlphaStd=0.2548, WeightMax=1.8468, Reward=-0.679094, Advantage=0.154159, PolicyLoss=-0.001044, GradNorm=0.010959, Tail_HR@10=0.1022, Overall_HR@10=0.1846, Popular_HR@10=0.2337, TailMeanHPR=0.5311, TailMeanF=0.1693, WeightDelta=0.00009453, TailMeanTRD=0.1426
 B3 Epoch=2, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 2
-start predicting:  2026-11-20 15:35:57.422464
+start predicting:  2026-11-20 16:45:57.875691
 Best Validation NDCG@10: 9.189467504620552
 Epoch=3, Batch=1, TailSamples=159, AlphaMean=0.5275, AlphaMin=0.0494, AlphaMax=0.9848, AlphaStd=0.2363, WeightMax=1.8268, Reward=-0.631167, Advantage=0.180485, PolicyLoss=-0.017899, GradNorm=0.002950, Tail_HR@10=0.1022, Overall_HR@10=0.2021, Popular_HR@10=0.2640, TailMeanHPR=0.5929, TailMeanF=0.1761, WeightDelta=0.00007690, TailMeanTRD=0.1432
 Epoch=3, Batch=2, TailSamples=150, AlphaMean=0.5270, AlphaMin=0.0123, AlphaMax=0.9647, AlphaStd=0.2388, WeightMax=1.8225, Reward=-0.651010, Advantage=0.154378, PolicyLoss=-0.013024, GradNorm=0.003284, Tail_HR@10=0.0912, Overall_HR@10=0.1963, Popular_HR@10=0.2610, TailMeanHPR=0.5610, TailMeanF=0.1747, WeightDelta=0.00007268, TailMeanTRD=0.1343
@@ -60,7 +60,7 @@ Epoch=3, Batch=20, TailSamples=158, AlphaMean=0.4957, AlphaMin=0.0150, AlphaMax=
 Epoch=3, Batch=25, TailSamples=154, AlphaMean=0.5125, AlphaMin=0.0519, AlphaMax=0.9388, AlphaStd=0.2305, WeightMax=1.7983, Reward=-0.525877, Advantage=0.145590, PolicyLoss=-0.014734, GradNorm=0.008421, Tail_HR@10=0.1022, Overall_HR@10=0.2422, Popular_HR@10=0.3293, TailMeanHPR=0.5964, TailMeanF=0.1704, WeightDelta=0.00006203, TailMeanTRD=0.1423
 B3 Epoch=3, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 3
-start predicting:  2026-11-20 15:36:18.726002
+start predicting:  2026-11-20 16:46:19.283479
 Best Validation NDCG@10: 13.195981830358505
 Epoch=4, Batch=1, TailSamples=150, AlphaMean=0.5114, AlphaMin=0.0469, AlphaMax=0.9477, AlphaStd=0.2395, WeightMax=1.8079, Reward=-0.517419, Advantage=0.131230, PolicyLoss=-0.011077, GradNorm=0.007295, Tail_HR@10=0.1022, Overall_HR@10=0.2461, Popular_HR@10=0.3338, TailMeanHPR=0.5195, TailMeanF=0.1617, WeightDelta=0.00005763, TailMeanTRD=0.1405
 Epoch=4, Batch=2, TailSamples=169, AlphaMean=0.5307, AlphaMin=0.0301, AlphaMax=0.9708, AlphaStd=0.2531, WeightMax=1.8273, Reward=-0.527757, Advantage=0.116260, PolicyLoss=-0.005821, GradNorm=0.004391, Tail_HR@10=0.1058, Overall_HR@10=0.2412, Popular_HR@10=0.3247, TailMeanHPR=0.5690, TailMeanF=0.1718, WeightDelta=0.00005138, TailMeanTRD=0.1330
@@ -73,7 +73,7 @@ Epoch=4, Batch=20, TailSamples=172, AlphaMean=0.5114, AlphaMin=0.0467, AlphaMax=
 Epoch=4, Batch=25, TailSamples=144, AlphaMean=0.5254, AlphaMin=0.0377, AlphaMax=0.9944, AlphaStd=0.2618, WeightMax=1.8477, Reward=-0.402406, Advantage=0.115867, PolicyLoss=-0.002054, GradNorm=0.006886, Tail_HR@10=0.0949, Overall_HR@10=0.2910, Popular_HR@10=0.4112, TailMeanHPR=0.6201, TailMeanF=0.1745, WeightDelta=0.00003723, TailMeanTRD=0.1351
 B3 Epoch=4, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 4
-start predicting:  2026-11-20 15:36:39.953542
+start predicting:  2026-11-20 16:46:40.899989
 Best Validation NDCG@10: 17.019474506378174
 Epoch=5, Batch=1, TailSamples=161, AlphaMean=0.5491, AlphaMin=0.0376, AlphaMax=0.9704, AlphaStd=0.2334, WeightMax=1.8273, Reward=-0.386104, Advantage=0.110779, PolicyLoss=-0.011108, GradNorm=0.007194, Tail_HR@10=0.0912, Overall_HR@10=0.2988, Popular_HR@10=0.4234, TailMeanHPR=0.5752, TailMeanF=0.1744, WeightDelta=0.00002506, TailMeanTRD=0.1420
 Epoch=5, Batch=2, TailSamples=155, AlphaMean=0.4951, AlphaMin=0.0149, AlphaMax=0.9715, AlphaStd=0.2295, WeightMax=1.8221, Reward=-0.360117, Advantage=0.131475, PolicyLoss=-0.011764, GradNorm=0.012963, Tail_HR@10=0.1058, Overall_HR@10=0.3057, Popular_HR@10=0.4279, TailMeanHPR=0.6123, TailMeanF=0.1712, WeightDelta=0.00004224, TailMeanTRD=0.1476
@@ -86,7 +86,7 @@ Epoch=5, Batch=20, TailSamples=160, AlphaMean=0.5084, AlphaMin=0.0344, AlphaMax=
 Epoch=5, Batch=25, TailSamples=169, AlphaMean=0.5321, AlphaMin=0.0152, AlphaMax=0.9964, AlphaStd=0.2501, WeightMax=1.8495, Reward=-0.247415, Advantage=0.116762, PolicyLoss=-0.006607, GradNorm=0.003749, Tail_HR@10=0.0912, Overall_HR@10=0.3525, Popular_HR@10=0.5083, TailMeanHPR=0.5754, TailMeanF=0.1751, WeightDelta=0.00006030, TailMeanTRD=0.1290
 B3 Epoch=5, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 5
-start predicting:  2026-11-20 15:37:01.396499
+start predicting:  2026-11-20 16:47:02.625471
 Best Validation NDCG@10: 20.20397298038006
 Epoch=6, Batch=1, TailSamples=169, AlphaMean=0.5341, AlphaMin=0.0106, AlphaMax=0.9903, AlphaStd=0.2290, WeightMax=1.8442, Reward=-0.231767, Advantage=0.110012, PolicyLoss=-0.010855, GradNorm=0.002423, Tail_HR@10=0.1095, Overall_HR@10=0.3545, Popular_HR@10=0.5038, TailMeanHPR=0.5495, TailMeanF=0.1716, WeightDelta=0.00005025, TailMeanTRD=0.1404
 Epoch=6, Batch=2, TailSamples=153, AlphaMean=0.5633, AlphaMin=0.0470, AlphaMax=0.9984, AlphaStd=0.2156, WeightMax=1.7651, Reward=-0.224646, Advantage=0.112002, PolicyLoss=-0.013582, GradNorm=0.012140, Tail_HR@10=0.1131, Overall_HR@10=0.3564, Popular_HR@10=0.5053, TailMeanHPR=0.5363, TailMeanF=0.1693, WeightDelta=0.00003826, TailMeanTRD=0.1337
@@ -99,7 +99,7 @@ Epoch=6, Batch=20, TailSamples=165, AlphaMean=0.5339, AlphaMin=0.0209, AlphaMax=
 Epoch=6, Batch=25, TailSamples=152, AlphaMean=0.5363, AlphaMin=0.0340, AlphaMax=0.9781, AlphaStd=0.2325, WeightMax=1.7981, Reward=-0.149464, Advantage=0.083205, PolicyLoss=-0.008983, GradNorm=0.003332, Tail_HR@10=0.1095, Overall_HR@10=0.3867, Popular_HR@10=0.5539, TailMeanHPR=0.5673, TailMeanF=0.1732, WeightDelta=0.00003522, TailMeanTRD=0.1339
 B3 Epoch=6, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 6
-start predicting:  2026-11-20 15:37:22.945079
+start predicting:  2026-11-20 16:47:24.058629
 Best Validation NDCG@10: 22.843314707279205
 Epoch=7, Batch=1, TailSamples=154, AlphaMean=0.5229, AlphaMin=0.0335, AlphaMax=0.9918, AlphaStd=0.2681, WeightMax=1.8456, Reward=-0.134862, Advantage=0.082516, PolicyLoss=0.000557, GradNorm=0.006139, Tail_HR@10=0.1131, Overall_HR@10=0.3916, Popular_HR@10=0.5599, TailMeanHPR=0.4866, TailMeanF=0.1702, WeightDelta=0.00004665, TailMeanTRD=0.1348
 Epoch=7, Batch=2, TailSamples=165, AlphaMean=0.4998, AlphaMin=0.0596, AlphaMax=0.9607, AlphaStd=0.2251, WeightMax=1.8190, Reward=-0.140212, Advantage=0.073475, PolicyLoss=-0.008367, GradNorm=0.006239, Tail_HR@10=0.1168, Overall_HR@10=0.3887, Popular_HR@10=0.5539, TailMeanHPR=0.5692, TailMeanF=0.1724, WeightDelta=0.00003617, TailMeanTRD=0.1471
@@ -112,7 +112,7 @@ Epoch=7, Batch=20, TailSamples=149, AlphaMean=0.5340, AlphaMin=0.0664, AlphaMax=
 Epoch=7, Batch=25, TailSamples=138, AlphaMean=0.5275, AlphaMin=0.0502, AlphaMax=0.9852, AlphaStd=0.2556, WeightMax=1.8399, Reward=-0.092102, Advantage=0.060487, PolicyLoss=-0.002322, GradNorm=0.002835, Tail_HR@10=0.1095, Overall_HR@10=0.4092, Popular_HR@10=0.5888, TailMeanHPR=0.5241, TailMeanF=0.1714, WeightDelta=0.00001261, TailMeanTRD=0.1299
 B3 Epoch=7, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 7
-start predicting:  2026-11-20 15:37:44.921882
+start predicting:  2026-11-20 16:47:45.709895
 Best Validation NDCG@10: 24.165310710668564
 Epoch=8, Batch=1, TailSamples=151, AlphaMean=0.5048, AlphaMin=0.0115, AlphaMax=0.9571, AlphaStd=0.2373, WeightMax=1.8160, Reward=-0.070741, Advantage=0.070531, PolicyLoss=-0.005669, GradNorm=0.005204, Tail_HR@10=0.1204, Overall_HR@10=0.4150, Popular_HR@10=0.5933, TailMeanHPR=0.5482, TailMeanF=0.1692, WeightDelta=0.00001737, TailMeanTRD=0.1412
 Epoch=8, Batch=2, TailSamples=170, AlphaMean=0.5057, AlphaMin=0.0307, AlphaMax=0.9917, AlphaStd=0.2282, WeightMax=1.8455, Reward=-0.063621, Advantage=0.074815, PolicyLoss=-0.007434, GradNorm=0.005180, Tail_HR@10=0.1241, Overall_HR@10=0.4170, Popular_HR@10=0.5948, TailMeanHPR=0.5839, TailMeanF=0.1719, WeightDelta=0.00001982, TailMeanTRD=0.1394
@@ -125,7 +125,7 @@ Epoch=8, Batch=20, TailSamples=153, AlphaMean=0.5342, AlphaMin=0.0354, AlphaMax=
 Epoch=8, Batch=25, TailSamples=155, AlphaMean=0.5290, AlphaMin=0.0270, AlphaMax=0.9862, AlphaStd=0.2548, WeightMax=1.8408, Reward=-0.042945, Advantage=0.047748, PolicyLoss=-0.001579, GradNorm=0.002171, Tail_HR@10=0.1168, Overall_HR@10=0.4268, Popular_HR@10=0.6131, TailMeanHPR=0.6005, TailMeanF=0.1672, WeightDelta=0.00001152, TailMeanTRD=0.1455
 B3 Epoch=8, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 8
-start predicting:  2026-11-20 15:38:06.621505
+start predicting:  2026-11-20 16:48:07.405857
 Best Validation NDCG@10: 25.951773673295975
 Epoch=9, Batch=1, TailSamples=201, AlphaMean=0.5186, AlphaMin=0.0320, AlphaMax=0.9860, AlphaStd=0.2534, WeightMax=1.8334, Reward=-0.026464, Advantage=0.058677, PolicyLoss=-0.001942, GradNorm=0.002724, Tail_HR@10=0.1168, Overall_HR@10=0.4326, Popular_HR@10=0.6237, TailMeanHPR=0.6059, TailMeanF=0.1756, WeightDelta=0.00001851, TailMeanTRD=0.1480
 Epoch=9, Batch=2, TailSamples=151, AlphaMean=0.5184, AlphaMin=0.0327, AlphaMax=0.9949, AlphaStd=0.2418, WeightMax=1.8347, Reward=-0.023970, Advantage=0.059538, PolicyLoss=-0.004077, GradNorm=0.001878, Tail_HR@10=0.1168, Overall_HR@10=0.4336, Popular_HR@10=0.6252, TailMeanHPR=0.5590, TailMeanF=0.1729, WeightDelta=0.00001633, TailMeanTRD=0.1251
@@ -138,7 +138,7 @@ Epoch=9, Batch=20, TailSamples=152, AlphaMean=0.5245, AlphaMin=0.0596, AlphaMax=
 Epoch=9, Batch=25, TailSamples=141, AlphaMean=0.5241, AlphaMin=0.0435, AlphaMax=0.9630, AlphaStd=0.2435, WeightMax=1.8210, Reward=0.021246, Advantage=0.053937, PolicyLoss=-0.003925, GradNorm=0.002034, Tail_HR@10=0.1387, Overall_HR@10=0.4463, Popular_HR@10=0.6358, TailMeanHPR=0.5523, TailMeanF=0.1708, WeightDelta=0.00001092, TailMeanTRD=0.1233
 B3 Epoch=9, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 9
-start predicting:  2026-11-20 15:38:28.019832
+start predicting:  2026-11-20 16:48:28.566835
 Best Validation NDCG@10: 26.873762905597687
 Epoch=10, Batch=1, TailSamples=176, AlphaMean=0.5467, AlphaMin=0.0472, AlphaMax=0.9844, AlphaStd=0.2347, WeightMax=1.8392, Reward=0.019113, Advantage=0.044577, PolicyLoss=-0.003920, GradNorm=0.002652, Tail_HR@10=0.1350, Overall_HR@10=0.4463, Popular_HR@10=0.6373, TailMeanHPR=0.5600, TailMeanF=0.1710, WeightDelta=0.00001307, TailMeanTRD=0.1430
 Epoch=10, Batch=2, TailSamples=154, AlphaMean=0.5283, AlphaMin=0.0258, AlphaMax=0.9779, AlphaStd=0.2274, WeightMax=1.8337, Reward=0.016619, Advantage=0.040309, PolicyLoss=-0.004319, GradNorm=0.000773, Tail_HR@10=0.1350, Overall_HR@10=0.4453, Popular_HR@10=0.6358, TailMeanHPR=0.5355, TailMeanF=0.1706, WeightDelta=0.00000982, TailMeanTRD=0.1374
@@ -151,7 +151,7 @@ Epoch=10, Batch=20, TailSamples=139, AlphaMean=0.5006, AlphaMin=0.0464, AlphaMax
 Epoch=10, Batch=25, TailSamples=144, AlphaMean=0.5259, AlphaMin=0.0197, AlphaMax=0.9873, AlphaStd=0.2405, WeightMax=1.8417, Reward=0.032669, Advantage=0.019184, PolicyLoss=-0.001369, GradNorm=0.000384, Tail_HR@10=0.1241, Overall_HR@10=0.4541, Popular_HR@10=0.6540, TailMeanHPR=0.5795, TailMeanF=0.1753, WeightDelta=0.00000648, TailMeanTRD=0.1316
 B3 Epoch=10, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 10
-start predicting:  2026-11-20 15:38:49.076313
+start predicting:  2026-11-20 16:48:49.781746
 Best Validation NDCG@10: 27.700217068195343
 Epoch=11, Batch=1, TailSamples=162, AlphaMean=0.5284, AlphaMin=0.0168, AlphaMax=0.9805, AlphaStd=0.2258, WeightMax=1.8359, Reward=0.027319, Advantage=0.010372, PolicyLoss=-0.001051, GradNorm=0.000184, Tail_HR@10=0.1277, Overall_HR@10=0.4512, Popular_HR@10=0.6480, TailMeanHPR=0.5982, TailMeanF=0.1761, WeightDelta=0.00000861, TailMeanTRD=0.1305
 Epoch=11, Batch=2, TailSamples=143, AlphaMean=0.5085, AlphaMin=0.0254, AlphaMax=0.9920, AlphaStd=0.2406, WeightMax=1.8457, Reward=0.027681, Advantage=0.009943, PolicyLoss=-0.000656, GradNorm=0.000564, Tail_HR@10=0.1241, Overall_HR@10=0.4521, Popular_HR@10=0.6510, TailMeanHPR=0.5474, TailMeanF=0.1700, WeightDelta=0.00000927, TailMeanTRD=0.1318
@@ -164,7 +164,7 @@ Epoch=11, Batch=20, TailSamples=167, AlphaMean=0.5673, AlphaMin=0.0607, AlphaMax
 Epoch=11, Batch=25, TailSamples=156, AlphaMean=0.4998, AlphaMin=0.0248, AlphaMax=0.9819, AlphaStd=0.2244, WeightMax=1.8371, Reward=0.050812, Advantage=0.021727, PolicyLoss=-0.002106, GradNorm=0.001880, Tail_HR@10=0.1423, Overall_HR@10=0.4570, Popular_HR@10=0.6510, TailMeanHPR=0.5673, TailMeanF=0.1733, WeightDelta=0.00001167, TailMeanTRD=0.1414
 B3 Epoch=11, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 11
-start predicting:  2026-11-20 15:39:10.412137
+start predicting:  2026-11-20 16:49:11.475254
 Best Validation NDCG@10: 28.487422317266464
 Epoch=12, Batch=1, TailSamples=158, AlphaMean=0.5069, AlphaMin=0.0573, AlphaMax=0.9697, AlphaStd=0.2358, WeightMax=1.8267, Reward=0.034801, Advantage=0.004269, PolicyLoss=-0.000399, GradNorm=0.000215, Tail_HR@10=0.1277, Overall_HR@10=0.4541, Popular_HR@10=0.6525, TailMeanHPR=0.6228, TailMeanF=0.1707, WeightDelta=0.00000891, TailMeanTRD=0.1320
 Epoch=12, Batch=2, TailSamples=162, AlphaMean=0.5169, AlphaMin=0.0100, AlphaMax=0.9839, AlphaStd=0.2427, WeightMax=1.8388, Reward=0.037295, Advantage=0.006392, PolicyLoss=-0.000285, GradNorm=0.000290, Tail_HR@10=0.1277, Overall_HR@10=0.4551, Popular_HR@10=0.6540, TailMeanHPR=0.5694, TailMeanF=0.1782, WeightDelta=0.00000788, TailMeanTRD=0.1339
@@ -177,7 +177,7 @@ Epoch=12, Batch=20, TailSamples=150, AlphaMean=0.5414, AlphaMin=0.0182, AlphaMax
 Epoch=12, Batch=25, TailSamples=153, AlphaMean=0.5024, AlphaMin=0.0340, AlphaMax=0.9795, AlphaStd=0.2349, WeightMax=1.8350, Reward=0.057247, Advantage=0.017173, PolicyLoss=-0.001427, GradNorm=0.000966, Tail_HR@10=0.1277, Overall_HR@10=0.4629, Popular_HR@10=0.6662, TailMeanHPR=0.5345, TailMeanF=0.1709, WeightDelta=0.00000604, TailMeanTRD=0.1324
 B3 Epoch=12, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 12
-start predicting:  2026-11-20 15:39:31.594173
+start predicting:  2026-11-20 16:49:33.255698
 Best Validation NDCG@10: 29.187535494565964
 Epoch=13, Batch=1, TailSamples=156, AlphaMean=0.5582, AlphaMin=0.0358, AlphaMax=0.9603, AlphaStd=0.2498, WeightMax=1.8186, Reward=0.076476, Advantage=0.032385, PolicyLoss=-0.002069, GradNorm=0.002784, Tail_HR@10=0.1350, Overall_HR@10=0.4688, Popular_HR@10=0.6722, TailMeanHPR=0.5647, TailMeanF=0.1730, WeightDelta=0.00000782, TailMeanTRD=0.1338
 Epoch=13, Batch=2, TailSamples=156, AlphaMean=0.5075, AlphaMin=0.0238, AlphaMax=0.9702, AlphaStd=0.2587, WeightMax=1.8136, Reward=0.076476, Advantage=0.030747, PolicyLoss=-0.000695, GradNorm=0.002459, Tail_HR@10=0.1350, Overall_HR@10=0.4688, Popular_HR@10=0.6722, TailMeanHPR=0.5402, TailMeanF=0.1715, WeightDelta=0.00000921, TailMeanTRD=0.1387
@@ -190,7 +190,7 @@ Epoch=13, Batch=20, TailSamples=164, AlphaMean=0.5338, AlphaMin=0.0318, AlphaMax
 Epoch=13, Batch=25, TailSamples=163, AlphaMean=0.5118, AlphaMin=0.0941, AlphaMax=0.9407, AlphaStd=0.2163, WeightMax=1.8020, Reward=0.061512, Advantage=-0.003163, PolicyLoss=0.000454, GradNorm=0.000226, Tail_HR@10=0.1350, Overall_HR@10=0.4629, Popular_HR@10=0.6631, TailMeanHPR=0.5688, TailMeanF=0.1709, WeightDelta=0.00000704, TailMeanTRD=0.1262
 B3 Epoch=13, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 13
-start predicting:  2026-11-20 15:39:52.901178
+start predicting:  2026-11-20 16:49:54.968616
 Best Validation NDCG@10: 29.770007729530334
 Epoch=14, Batch=1, TailSamples=155, AlphaMean=0.5452, AlphaMin=0.0659, AlphaMax=0.9985, AlphaStd=0.2378, WeightMax=1.8396, Reward=0.092125, Advantage=0.025883, PolicyLoss=-0.002135, GradNorm=0.001860, Tail_HR@10=0.1533, Overall_HR@10=0.4707, Popular_HR@10=0.6677, TailMeanHPR=0.5615, TailMeanF=0.1728, WeightDelta=0.00001038, TailMeanTRD=0.1423
 Epoch=14, Batch=2, TailSamples=163, AlphaMean=0.5092, AlphaMin=0.0171, AlphaMax=0.9859, AlphaStd=0.2296, WeightMax=1.8405, Reward=0.097113, Advantage=0.030159, PolicyLoss=-0.002708, GradNorm=0.001580, Tail_HR@10=0.1533, Overall_HR@10=0.4727, Popular_HR@10=0.6707, TailMeanHPR=0.5476, TailMeanF=0.1759, WeightDelta=0.00000490, TailMeanTRD=0.1382
@@ -203,7 +203,7 @@ Epoch=14, Batch=20, TailSamples=146, AlphaMean=0.5040, AlphaMin=0.0438, AlphaMax
 Epoch=14, Batch=25, TailSamples=161, AlphaMean=0.5246, AlphaMin=0.0362, AlphaMax=0.9720, AlphaStd=0.2392, WeightMax=1.8286, Reward=0.062235, Advantage=-0.017213, PolicyLoss=0.001559, GradNorm=0.000370, Tail_HR@10=0.1277, Overall_HR@10=0.4648, Popular_HR@10=0.6692, TailMeanHPR=0.5988, TailMeanF=0.1717, WeightDelta=0.00000349, TailMeanTRD=0.1388
 B3 Epoch=14, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 14
-start predicting:  2026-11-20 15:40:14.092966
+start predicting:  2026-11-20 16:50:16.649178
 Epoch=15, Batch=1, TailSamples=167, AlphaMean=0.5546, AlphaMin=0.0493, AlphaMax=0.9720, AlphaStd=0.2402, WeightMax=1.8221, Reward=0.067585, Advantage=-0.010212, PolicyLoss=0.000779, GradNorm=0.000843, Tail_HR@10=0.1241, Overall_HR@10=0.4678, Popular_HR@10=0.6753, TailMeanHPR=0.5900, TailMeanF=0.1667, WeightDelta=0.00000677, TailMeanTRD=0.1411
 Epoch=15, Batch=2, TailSamples=150, AlphaMean=0.5112, AlphaMin=0.0411, AlphaMax=0.9568, AlphaStd=0.2328, WeightMax=1.8157, Reward=0.071850, Advantage=-0.005300, PolicyLoss=0.000556, GradNorm=0.000242, Tail_HR@10=0.1314, Overall_HR@10=0.4678, Popular_HR@10=0.6722, TailMeanHPR=0.5813, TailMeanF=0.1772, WeightDelta=0.00000609, TailMeanTRD=0.1365
 Epoch=15, Batch=3, TailSamples=158, AlphaMean=0.5113, AlphaMin=0.0635, AlphaMax=0.9381, AlphaStd=0.2372, WeightMax=1.7998, Reward=0.076838, Advantage=-0.000354, PolicyLoss=0.000034, GradNorm=0.000017, Tail_HR@10=0.1314, Overall_HR@10=0.4697, Popular_HR@10=0.6753, TailMeanHPR=0.5487, TailMeanF=0.1678, WeightDelta=0.00000550, TailMeanTRD=0.1349
@@ -215,7 +215,7 @@ Epoch=15, Batch=20, TailSamples=163, AlphaMean=0.5214, AlphaMin=0.0465, AlphaMax
 Epoch=15, Batch=25, TailSamples=166, AlphaMean=0.5132, AlphaMin=0.0106, AlphaMax=0.9625, AlphaStd=0.2348, WeightMax=1.8206, Reward=0.117427, Advantage=0.033604, PolicyLoss=-0.003087, GradNorm=0.001980, Tail_HR@10=0.1496, Overall_HR@10=0.4814, Popular_HR@10=0.6859, TailMeanHPR=0.5442, TailMeanF=0.1705, WeightDelta=0.00001115, TailMeanTRD=0.1345
 B3 Epoch=15, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 15
-start predicting:  2026-11-20 15:40:35.249442
+start predicting:  2026-11-20 16:50:41.610264
 Epoch=16, Batch=1, TailSamples=178, AlphaMean=0.5245, AlphaMin=0.0225, AlphaMax=0.9928, AlphaStd=0.2440, WeightMax=1.8464, Reward=0.088946, Advantage=0.003050, PolicyLoss=-0.000182, GradNorm=0.000076, Tail_HR@10=0.1350, Overall_HR@10=0.4736, Popular_HR@10=0.6798, TailMeanHPR=0.5847, TailMeanF=0.1732, WeightDelta=0.00000766, TailMeanTRD=0.1388
 Epoch=16, Batch=2, TailSamples=148, AlphaMean=0.5290, AlphaMin=0.0695, AlphaMax=0.9745, AlphaStd=0.2343, WeightMax=1.8253, Reward=0.092848, Advantage=0.006503, PolicyLoss=-0.000599, GradNorm=0.000105, Tail_HR@10=0.1460, Overall_HR@10=0.4727, Popular_HR@10=0.6737, TailMeanHPR=0.5680, TailMeanF=0.1750, WeightDelta=0.00000729, TailMeanTRD=0.1345
 Epoch=16, Batch=3, TailSamples=157, AlphaMean=0.5541, AlphaMin=0.0808, AlphaMax=0.9595, AlphaStd=0.2260, WeightMax=1.8180, Reward=0.083958, Advantage=-0.002679, PolicyLoss=0.000316, GradNorm=0.000230, Tail_HR@10=0.1350, Overall_HR@10=0.4717, Popular_HR@10=0.6768, TailMeanHPR=0.5095, TailMeanF=0.1675, WeightDelta=0.00000656, TailMeanTRD=0.1493
@@ -227,7 +227,7 @@ Epoch=16, Batch=20, TailSamples=152, AlphaMean=0.5014, AlphaMin=0.0594, AlphaMax
 Epoch=16, Batch=25, TailSamples=161, AlphaMean=0.5109, AlphaMin=0.0363, AlphaMax=0.9757, AlphaStd=0.2442, WeightMax=1.8218, Reward=0.109583, Advantage=0.018310, PolicyLoss=-0.000931, GradNorm=0.000781, Tail_HR@10=0.1533, Overall_HR@10=0.4775, Popular_HR@10=0.6783, TailMeanHPR=0.5783, TailMeanF=0.1757, WeightDelta=0.00000916, TailMeanTRD=0.1397
 B3 Epoch=16, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 16
-start predicting:  2026-11-20 15:40:56.299214
+start predicting:  2026-11-20 16:51:05.997593
 Best Validation NDCG@10: 30.1612488925457
 Epoch=17, Batch=1, TailSamples=134, AlphaMean=0.5027, AlphaMin=0.0071, AlphaMax=0.9598, AlphaStd=0.2515, WeightMax=1.8183, Reward=0.112439, Advantage=0.017714, PolicyLoss=-0.000699, GradNorm=0.001810, Tail_HR@10=0.1496, Overall_HR@10=0.4795, Popular_HR@10=0.6829, TailMeanHPR=0.5721, TailMeanF=0.1773, WeightDelta=0.00001676, TailMeanTRD=0.1451
 Epoch=17, Batch=2, TailSamples=156, AlphaMean=0.5324, AlphaMin=0.0129, AlphaMax=0.9708, AlphaStd=0.2530, WeightMax=1.8276, Reward=0.124185, Advantage=0.028221, PolicyLoss=-0.001075, GradNorm=0.001307, Tail_HR@10=0.1569, Overall_HR@10=0.4824, Popular_HR@10=0.6844, TailMeanHPR=0.5727, TailMeanF=0.1727, WeightDelta=0.00001470, TailMeanTRD=0.1402
@@ -240,7 +240,7 @@ Epoch=17, Batch=20, TailSamples=149, AlphaMean=0.4978, AlphaMin=0.0402, AlphaMax
 Epoch=17, Batch=25, TailSamples=146, AlphaMean=0.5518, AlphaMin=0.0390, AlphaMax=0.9866, AlphaStd=0.2284, WeightMax=1.8411, Reward=0.108174, Advantage=0.014314, PolicyLoss=-0.001583, GradNorm=0.001006, Tail_HR@10=0.1423, Overall_HR@10=0.4795, Popular_HR@10=0.6859, TailMeanHPR=0.5502, TailMeanF=0.1699, WeightDelta=0.00000179, TailMeanTRD=0.1366
 B3 Epoch=17, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 17
-start predicting:  2026-11-20 15:41:17.532777
+start predicting:  2026-11-20 16:51:31.316178
 Epoch=18, Batch=1, TailSamples=152, AlphaMean=0.5186, AlphaMin=0.0124, AlphaMax=0.9473, AlphaStd=0.2479, WeightMax=1.8076, Reward=0.101054, Advantage=0.005476, PolicyLoss=-0.000311, GradNorm=0.000271, Tail_HR@10=0.1387, Overall_HR@10=0.4775, Popular_HR@10=0.6844, TailMeanHPR=0.5667, TailMeanF=0.1748, WeightDelta=0.00000185, TailMeanTRD=0.1403
 Epoch=18, Batch=2, TailSamples=144, AlphaMean=0.5121, AlphaMin=0.0764, AlphaMax=0.9752, AlphaStd=0.2235, WeightMax=1.8314, Reward=0.114933, Advantage=0.019255, PolicyLoss=-0.002300, GradNorm=0.001028, Tail_HR@10=0.1496, Overall_HR@10=0.4805, Popular_HR@10=0.6844, TailMeanHPR=0.6088, TailMeanF=0.1742, WeightDelta=0.00000357, TailMeanTRD=0.1277
 Epoch=18, Batch=3, TailSamples=159, AlphaMean=0.5388, AlphaMin=0.0536, AlphaMax=0.9843, AlphaStd=0.2441, WeightMax=1.8391, Reward=0.098198, Advantage=0.002343, PolicyLoss=-0.000171, GradNorm=0.000086, Tail_HR@10=0.1423, Overall_HR@10=0.4756, Popular_HR@10=0.6798, TailMeanHPR=0.5731, TailMeanF=0.1724, WeightDelta=0.00000302, TailMeanTRD=0.1375
@@ -252,7 +252,7 @@ Epoch=18, Batch=20, TailSamples=159, AlphaMean=0.5043, AlphaMin=0.0295, AlphaMax
 Epoch=18, Batch=25, TailSamples=160, AlphaMean=0.5396, AlphaMin=0.0241, AlphaMax=0.9798, AlphaStd=0.2502, WeightMax=1.8353, Reward=0.075429, Advantage=-0.013385, PolicyLoss=0.000665, GradNorm=0.000751, Tail_HR@10=0.1204, Overall_HR@10=0.4717, Popular_HR@10=0.6829, TailMeanHPR=0.5779, TailMeanF=0.1672, WeightDelta=0.00002044, TailMeanTRD=0.1457
 B3 Epoch=18, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 18
-start predicting:  2026-11-20 15:41:39.483948
+start predicting:  2026-11-20 16:51:55.930205
 Epoch=19, Batch=1, TailSamples=153, AlphaMean=0.5130, AlphaMin=0.0594, AlphaMax=0.9888, AlphaStd=0.2298, WeightMax=1.8397, Reward=0.093934, Advantage=0.006827, PolicyLoss=-0.000627, GradNorm=0.000135, Tail_HR@10=0.1350, Overall_HR@10=0.4756, Popular_HR@10=0.6829, TailMeanHPR=0.5929, TailMeanF=0.1810, WeightDelta=0.00001511, TailMeanTRD=0.1353
 Epoch=19, Batch=2, TailSamples=169, AlphaMean=0.5184, AlphaMin=0.0630, AlphaMax=0.9698, AlphaStd=0.2318, WeightMax=1.8268, Reward=0.098922, Advantage=0.011830, PolicyLoss=-0.001253, GradNorm=0.000336, Tail_HR@10=0.1350, Overall_HR@10=0.4775, Popular_HR@10=0.6859, TailMeanHPR=0.5535, TailMeanF=0.1803, WeightDelta=0.00001481, TailMeanTRD=0.1260
 Epoch=19, Batch=3, TailSamples=143, AlphaMean=0.4980, AlphaMin=0.0314, AlphaMax=0.9700, AlphaStd=0.2371, WeightMax=1.8270, Reward=0.098922, Advantage=0.011360, PolicyLoss=-0.000826, GradNorm=0.001189, Tail_HR@10=0.1350, Overall_HR@10=0.4775, Popular_HR@10=0.6859, TailMeanHPR=0.5589, TailMeanF=0.1714, WeightDelta=0.00001691, TailMeanTRD=0.1415
@@ -264,7 +264,7 @@ Epoch=19, Batch=20, TailSamples=150, AlphaMean=0.5366, AlphaMin=0.0405, AlphaMax
 Epoch=19, Batch=25, TailSamples=136, AlphaMean=0.5227, AlphaMin=0.0971, AlphaMax=0.9383, AlphaStd=0.2178, WeightMax=1.7999, Reward=0.091440, Advantage=0.008528, PolicyLoss=-0.001239, GradNorm=0.000490, Tail_HR@10=0.1350, Overall_HR@10=0.4746, Popular_HR@10=0.6813, TailMeanHPR=0.5305, TailMeanF=0.1736, WeightDelta=0.00000973, TailMeanTRD=0.1373
 B3 Epoch=19, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 19
-start predicting:  2026-11-20 15:42:00.815863
+start predicting:  2026-11-20 16:52:20.543529
 Best Validation NDCG@10: 30.505019426345825
 Epoch=20, Batch=1, TailSamples=132, AlphaMean=0.5155, AlphaMin=0.0095, AlphaMax=0.9850, AlphaStd=0.2553, WeightMax=1.8397, Reward=0.116703, Advantage=0.032332, PolicyLoss=-0.000876, GradNorm=0.002244, Tail_HR@10=0.1569, Overall_HR@10=0.4795, Popular_HR@10=0.6798, TailMeanHPR=0.5220, TailMeanF=0.1828, WeightDelta=0.00001186, TailMeanTRD=0.1291
 Epoch=20, Batch=2, TailSamples=148, AlphaMean=0.5103, AlphaMin=0.0447, AlphaMax=0.9829, AlphaStd=0.2473, WeightMax=1.8380, Reward=0.123461, Advantage=0.038521, PolicyLoss=-0.001799, GradNorm=0.001941, Tail_HR@10=0.1642, Overall_HR@10=0.4805, Popular_HR@10=0.6783, TailMeanHPR=0.6014, TailMeanF=0.1715, WeightDelta=0.00001731, TailMeanTRD=0.1297
@@ -277,7 +277,7 @@ Epoch=20, Batch=20, TailSamples=168, AlphaMean=0.5563, AlphaMin=0.0323, AlphaMax
 Epoch=20, Batch=25, TailSamples=156, AlphaMean=0.5507, AlphaMin=0.0690, AlphaMax=0.9778, AlphaStd=0.2253, WeightMax=1.8336, Reward=0.059379, Advantage=-0.033034, PolicyLoss=0.003971, GradNorm=0.002528, Tail_HR@10=0.1314, Overall_HR@10=0.4629, Popular_HR@10=0.6646, TailMeanHPR=0.5348, TailMeanF=0.1673, WeightDelta=0.00003935, TailMeanTRD=0.1446
 B3 Epoch=20, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 20
-start predicting:  2026-11-20 15:42:22.009082
+start predicting:  2026-11-20 16:52:45.157415
 Epoch=21, Batch=1, TailSamples=147, AlphaMean=0.5229, AlphaMin=0.0255, AlphaMax=0.9899, AlphaStd=0.2356, WeightMax=1.8439, Reward=0.052983, Advantage=-0.038196, PolicyLoss=0.002923, GradNorm=0.000911, Tail_HR@10=0.1204, Overall_HR@10=0.4629, Popular_HR@10=0.6692, TailMeanHPR=0.5710, TailMeanF=0.1656, WeightDelta=0.00003025, TailMeanTRD=0.1409
 Epoch=21, Batch=2, TailSamples=153, AlphaMean=0.5440, AlphaMin=0.0596, AlphaMax=0.9817, AlphaStd=0.2280, WeightMax=1.8220, Reward=0.047995, Advantage=-0.042365, PolicyLoss=0.004897, GradNorm=0.003426, Tail_HR@10=0.1204, Overall_HR@10=0.4609, Popular_HR@10=0.6662, TailMeanHPR=0.5509, TailMeanF=0.1749, WeightDelta=0.00003618, TailMeanTRD=0.1354
 Epoch=21, Batch=3, TailSamples=150, AlphaMean=0.5343, AlphaMin=0.0269, AlphaMax=0.9565, AlphaStd=0.2397, WeightMax=1.8136, Reward=0.065091, Advantage=-0.024300, PolicyLoss=0.001981, GradNorm=0.000547, Tail_HR@10=0.1241, Overall_HR@10=0.4668, Popular_HR@10=0.6737, TailMeanHPR=0.5616, TailMeanF=0.1741, WeightDelta=0.00003166, TailMeanTRD=0.1367
@@ -289,7 +289,7 @@ Epoch=21, Batch=20, TailSamples=167, AlphaMean=0.5338, AlphaMin=0.0263, AlphaMax
 Epoch=21, Batch=25, TailSamples=151, AlphaMean=0.5162, AlphaMin=0.0301, AlphaMax=0.9975, AlphaStd=0.2306, WeightMax=1.8504, Reward=0.059018, Advantage=-0.015883, PolicyLoss=0.001459, GradNorm=0.000323, Tail_HR@10=0.1350, Overall_HR@10=0.4619, Popular_HR@10=0.6616, TailMeanHPR=0.5832, TailMeanF=0.1732, WeightDelta=0.00001793, TailMeanTRD=0.1367
 B3 Epoch=21, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 21
-start predicting:  2026-11-20 15:42:43.218212
+start predicting:  2026-11-20 16:53:09.527800
 Epoch=22, Batch=1, TailSamples=163, AlphaMean=0.5325, AlphaMin=0.0344, AlphaMax=0.9733, AlphaStd=0.2215, WeightMax=1.7964, Reward=0.101416, Advantage=0.029899, PolicyLoss=-0.003868, GradNorm=0.001134, Tail_HR@10=0.1350, Overall_HR@10=0.4785, Popular_HR@10=0.6874, TailMeanHPR=0.5699, TailMeanF=0.1695, WeightDelta=0.00001553, TailMeanTRD=0.1390
 Epoch=22, Batch=2, TailSamples=151, AlphaMean=0.5352, AlphaMin=0.0024, AlphaMax=0.9807, AlphaStd=0.2354, WeightMax=1.8361, Reward=0.098922, Advantage=0.028185, PolicyLoss=-0.001843, GradNorm=0.000569, Tail_HR@10=0.1350, Overall_HR@10=0.4775, Popular_HR@10=0.6859, TailMeanHPR=0.5787, TailMeanF=0.1783, WeightDelta=0.00001252, TailMeanTRD=0.1246
 Epoch=22, Batch=3, TailSamples=149, AlphaMean=0.4686, AlphaMin=0.0282, AlphaMax=0.9765, AlphaStd=0.2410, WeightMax=1.8115, Reward=0.103548, Advantage=0.033317, PolicyLoss=-0.001771, GradNorm=0.006033, Tail_HR@10=0.1387, Overall_HR@10=0.4785, Popular_HR@10=0.6859, TailMeanHPR=0.5503, TailMeanF=0.1713, WeightDelta=0.00001976, TailMeanTRD=0.1274
@@ -301,7 +301,7 @@ Epoch=22, Batch=20, TailSamples=163, AlphaMean=0.5010, AlphaMin=0.0121, AlphaMax
 Epoch=22, Batch=25, TailSamples=149, AlphaMean=0.5315, AlphaMin=0.0346, AlphaMax=0.9952, AlphaStd=0.2202, WeightMax=1.8485, Reward=0.099607, Advantage=0.026431, PolicyLoss=-0.003115, GradNorm=0.001201, Tail_HR@10=0.1533, Overall_HR@10=0.4736, Popular_HR@10=0.6722, TailMeanHPR=0.5329, TailMeanF=0.1630, WeightDelta=0.00001821, TailMeanTRD=0.1481
 B3 Epoch=22, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 22
-start predicting:  2026-11-20 15:43:04.510630
+start predicting:  2026-11-20 16:53:33.949586
 Epoch=23, Batch=1, TailSamples=148, AlphaMean=0.4913, AlphaMin=0.0093, AlphaMax=0.9536, AlphaStd=0.2269, WeightMax=1.8130, Reward=0.068270, Advantage=-0.005894, PolicyLoss=0.000592, GradNorm=0.000675, Tail_HR@10=0.1423, Overall_HR@10=0.4639, Popular_HR@10=0.6616, TailMeanHPR=0.5829, TailMeanF=0.1703, WeightDelta=0.00001210, TailMeanTRD=0.1236
 Epoch=23, Batch=2, TailSamples=143, AlphaMean=0.4874, AlphaMin=0.0867, AlphaMax=0.9657, AlphaStd=0.2346, WeightMax=1.8233, Reward=0.051536, Advantage=-0.022799, PolicyLoss=0.001966, GradNorm=0.002428, Tail_HR@10=0.1350, Overall_HR@10=0.4590, Popular_HR@10=0.6571, TailMeanHPR=0.5749, TailMeanF=0.1756, WeightDelta=0.00001228, TailMeanTRD=0.1372
 Epoch=23, Batch=3, TailSamples=167, AlphaMean=0.5188, AlphaMin=0.0245, AlphaMax=0.9661, AlphaStd=0.2411, WeightMax=1.8237, Reward=0.034078, Advantage=-0.040299, PolicyLoss=0.003403, GradNorm=0.000839, Tail_HR@10=0.1350, Overall_HR@10=0.4521, Popular_HR@10=0.6464, TailMeanHPR=0.5920, TailMeanF=0.1718, WeightDelta=0.00001584, TailMeanTRD=0.1337
@@ -313,7 +313,7 @@ Epoch=23, Batch=20, TailSamples=146, AlphaMean=0.5442, AlphaMin=0.0173, AlphaMax
 Epoch=23, Batch=25, TailSamples=168, AlphaMean=0.5013, AlphaMin=0.0265, AlphaMax=0.9822, AlphaStd=0.2441, WeightMax=1.8373, Reward=0.034439, Advantage=-0.036468, PolicyLoss=0.002058, GradNorm=0.003719, Tail_HR@10=0.1314, Overall_HR@10=0.4531, Popular_HR@10=0.6495, TailMeanHPR=0.5845, TailMeanF=0.1793, WeightDelta=0.00002706, TailMeanTRD=0.1289
 B3 Epoch=23, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 23
-start predicting:  2026-11-20 15:43:28.863282
+start predicting:  2026-11-20 16:53:58.666589
 Epoch=24, Batch=1, TailSamples=163, AlphaMean=0.5306, AlphaMin=0.0357, AlphaMax=0.9848, AlphaStd=0.2489, WeightMax=1.8396, Reward=0.044415, Advantage=-0.022431, PolicyLoss=0.001247, GradNorm=0.000754, Tail_HR@10=0.1314, Overall_HR@10=0.4570, Popular_HR@10=0.6555, TailMeanHPR=0.5590, TailMeanF=0.1787, WeightDelta=0.00001886, TailMeanTRD=0.1425
 Epoch=24, Batch=2, TailSamples=145, AlphaMean=0.4978, AlphaMin=0.0257, AlphaMax=0.9869, AlphaStd=0.2349, WeightMax=1.8414, Reward=0.059018, Advantage=-0.007315, PolicyLoss=0.000606, GradNorm=0.000646, Tail_HR@10=0.1350, Overall_HR@10=0.4619, Popular_HR@10=0.6616, TailMeanHPR=0.5303, TailMeanF=0.1723, WeightDelta=0.00001870, TailMeanTRD=0.1270
 Epoch=24, Batch=3, TailSamples=155, AlphaMean=0.5311, AlphaMin=0.0302, AlphaMax=0.9555, AlphaStd=0.2249, WeightMax=1.8146, Reward=0.051536, Advantage=-0.014241, PolicyLoss=0.001803, GradNorm=0.000456, Tail_HR@10=0.1350, Overall_HR@10=0.4590, Popular_HR@10=0.6571, TailMeanHPR=0.6079, TailMeanF=0.1708, WeightDelta=0.00001713, TailMeanTRD=0.1431
@@ -325,7 +325,7 @@ Epoch=24, Batch=20, TailSamples=139, AlphaMean=0.5252, AlphaMin=0.0868, AlphaMax
 Epoch=24, Batch=25, TailSamples=147, AlphaMean=0.5394, AlphaMin=0.0567, AlphaMax=0.9901, AlphaStd=0.2362, WeightMax=1.8441, Reward=0.023740, Advantage=-0.024353, PolicyLoss=0.002358, GradNorm=0.001055, Tail_HR@10=0.1387, Overall_HR@10=0.4473, Popular_HR@10=0.6373, TailMeanHPR=0.5590, TailMeanF=0.1724, WeightDelta=0.00000575, TailMeanTRD=0.1429
 B3 Epoch=24, Copies=0, Replaced=0, ReplacementRate=0.00%, TooShort=0, NoOlderPopular=0, NoCandidate=0
 Epoch: 24
-start predicting:  2026-11-20 15:43:51.781418
+start predicting:  2026-11-20 16:54:22.675613
 Agent Policy Saved
 REWARD_SET_RESULTS: {'Overall_HR@10': 0.482421875, 'Popular_HR@10': 0.6843702579666161, 'Tail_HR@10': 0.15693430656934307, 'counts': {'Overall': 1024, 'Popular': 659, 'Tail': 274}}
 Target Popularity Definition---------------------------------------------
