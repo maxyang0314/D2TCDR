@@ -1,99 +1,165 @@
-
 from collections import Counter
 import math
 import torch
 
 
+# ==========================================
+# 1. Target Item Frequency
+# ==========================================
+
 def build_target_frequency(train_data):
-    """
-    Count target frequency from training next items only.
-    """
 
     counter = Counter(
         int(item)
-        for item in train_data["next"]
+        for item in train_data['next']
         if int(item) != 0
     )
 
     if not counter:
-        raise ValueError("Training targets are empty.")
+        raise ValueError('Training targets are empty.')
 
     max_frequency = max(counter.values())
 
     return counter, max_frequency
 
 
-def build_sample_states(
+# ==========================================
+# 2. Frequency and Tail Eligibility
+# ==========================================
+
+def build_weight_inputs(
     batch_df,
-    popular_items,
     tail_items,
     target_counter,
     max_frequency,
     device
 ):
-    """
-    State:
-        [Historical Popular Ratio,
-         Normalized Target Frequency]
 
-    Eligible:
-        target item belongs to Tail.
-    """
-
-    hpr_values = []
-    frequency_values = []
-    eligible_values = []
+    targets = [
+        int(item)
+        for item in batch_df['next']
+    ]
 
     denominator = math.log1p(max_frequency)
 
-    for history, target in zip(
-        batch_df["seq"],
-        batch_df["next"]
-    ):
-        target = int(target)
-
-        valid_history = [
-            int(item)
-            for item in history
-            if int(item) != 0
-        ]
-
-        # State 1: HPR
-        if valid_history:
-            hpr = sum(
-                item in popular_items
-                for item in valid_history
-            ) / len(valid_history)
-        else:
-            hpr = 0.0
-
-        # State 2: Normalized Target Frequency
-        target_frequency = target_counter.get(
-            target, 0
-        )
-
-        normalized_frequency = (
-            math.log1p(target_frequency)
+    frequency = torch.tensor(
+        [
+            math.log1p(target_counter.get(item, 0))
             / denominator
-        )
-
-        # Tail-next Eligibility
-        eligible = target in tail_items
-
-        hpr_values.append(hpr)
-        frequency_values.append(normalized_frequency)
-        eligible_values.append(eligible)
-
-    states = torch.tensor(
-        list(zip(hpr_values, frequency_values)),
+            for item in targets
+        ],
         dtype=torch.float32,
         device=device
     )
 
-    eligible_mask = torch.tensor(
-        eligible_values,
+    eligible = torch.tensor(
+        [
+            item in tail_items
+            for item in targets
+        ],
         dtype=torch.bool,
         device=device
     )
 
-    return states, eligible_mask
+    return frequency, eligible
+
+
+# ==========================================
+# 3. Frozen User-Item Feature Extraction
+# ==========================================
+
+@torch.no_grad()
+def build_frozen_features(
+    frozen_model,
+    train_data,
+    args
+):
+
+    device = torch.device(args.device)
+
+    frozen_model.eval()
+
+    frozen_model.requires_grad_(False)
+
+    cuda_devices = (
+        [torch.cuda.current_device()]
+        if device.type == 'cuda'
+        else []
+    )
+
+    chunks = []
+
+    # Fix diffusion noise and preserve training RNG
+    with torch.random.fork_rng(
+        devices=cuda_devices
+    ):
+
+        torch.manual_seed(
+            args.random_seed + 1707
+        )
+
+        for start in range(
+            0,
+            len(train_data),
+            args.batch_size
+        ):
+
+            batch = train_data.iloc[
+                start:start + args.batch_size
+            ]
+
+            # History sequence
+            seq = torch.as_tensor(
+                batch['seq'].tolist(),
+                dtype=torch.long,
+                device=device
+            )
+
+            # Ground-truth next item
+            target = torch.as_tensor(
+                batch['next'].tolist(),
+                dtype=torch.long,
+                device=device
+            )
+
+            # Native D2TCDR inference representation
+            _, history, _, _, _, _, _ = frozen_model(
+                seq,
+                None,
+                None,
+                False,
+                args,
+                0,
+                train_flag=False
+            )
+
+            # Next Item Embedding
+            next_emb = (
+                frozen_model.target_embeddings(
+                    target
+                )
+            )
+
+            # Joint raw representation
+            features = torch.cat(
+                [history, next_emb],
+                dim=-1
+            )
+
+            if (
+                features.ndim != 2
+                or not torch.isfinite(features).all()
+            ):
+                raise RuntimeError(
+                    'Invalid frozen representation.'
+                )
+
+            # Store fixed features on CPU
+            chunks.append(
+                features.cpu()
+            )
+
+    return torch.cat(
+        chunks,
+        dim=0
+    )

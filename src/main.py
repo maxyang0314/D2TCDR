@@ -40,11 +40,13 @@ parser.add_argument('--popular_ratio', type=float, default=0.2, help='Top ratio 
 parser.add_argument('--agent_enabled', type=int, default=0, choices=[0, 1])
 parser.add_argument('--agent_lr', type=float, default=0.0001)
 parser.add_argument('--agent_hidden', type=int, default=32)
+parser.add_argument('--state_dim', type=str, default='8', choices=['2', '4', '8', '16', '32', 'raw'])
+parser.add_argument('--frozen_baseline_checkpoint', type=str, default=None, help='Agent-disabled target checkpoint used for state extraction')
 # ==============================
 # Reward Settings
 # ==============================
 parser.add_argument('--reward_holdout_ratio', type=float, default=0.10)
-parser.add_argument('--reward_eval_samples', type=int, default=256)
+parser.add_argument('--reward_eval_samples', type=int, default=1024)
 parser.add_argument('--reward_ref_overall', type=float, default=None)
 parser.add_argument('--reward_ref_popular', type=float, default=None)
 parser.add_argument('--reward_lambda_overall', type=float, default=1.0)
@@ -247,6 +249,58 @@ def main(args):
 
     source_checkpoint = model_dir + "/model.pth"
 
+    # ==============================
+    # E8 Frozen Baseline Check
+    # ==============================
+
+    if args.agent_enabled:
+
+        if args.frozen_baseline_checkpoint is None:
+
+            args.frozen_baseline_checkpoint = (
+                model_dir + "/target_model.pth"
+            )
+
+        if not os.path.isfile(
+            args.frozen_baseline_checkpoint
+        ):
+
+            raise FileNotFoundError(
+                f"Frozen Baseline missing: "
+                f"{args.frozen_baseline_checkpoint}. "
+                "Supply the agent-disabled target checkpoint first."
+            )
+
+        # Prevent loading source checkpoint as teacher
+        if os.path.realpath(
+            args.frozen_baseline_checkpoint
+        ) == os.path.realpath(
+            source_checkpoint
+        ):
+
+            raise ValueError(
+                "Frozen target checkpoint must not "
+                "be the source checkpoint."
+            )
+
+        # E8 experiments must share the same source model
+        if not args.skip_source_pretrain:
+
+            raise ValueError(
+                "E8 requires --skip_source_pretrain "
+                "and the fixed source checkpoint."
+            )
+
+    if (
+        args.skip_source_pretrain
+        and not os.path.isfile(source_checkpoint)
+    ):
+
+        raise FileNotFoundError(
+            f"Fixed source checkpoint missing: "
+            f"{source_checkpoint}"
+        )
+
     pretrain_flag = True
 
     if not args.skip_source_pretrain:
@@ -299,16 +353,30 @@ def main(args):
     )
 
     target_model_path = (
-    "./saved_model/"
-    + args.s_dataset
-    + "_"
-    + args.t_dataset
-    + (
-        "/target_model_nn.pth"
-        if args.agent_enabled
-        else "/target_model.pth"
+        "./saved_model/"
+        + args.s_dataset
+        + "_"
+        + args.t_dataset
+        + (
+            f"/target_model_e8_{args.state_dim}.pth"
+            if args.agent_enabled
+            else "/target_model.pth"
+        )
     )
-)
+
+    # Avoid overwriting Frozen Baseline
+    if (
+        args.agent_enabled
+        and os.path.realpath(target_model_path)
+        == os.path.realpath(
+            args.frozen_baseline_checkpoint
+        )
+    ):
+
+        raise ValueError(
+            "Output path would overwrite "
+            "the frozen baseline."
+        )
 
     torch.save(best_model.state_dict(), target_model_path)
 

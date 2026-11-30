@@ -9,7 +9,8 @@ from collections import Counter
 
 from agent.state import (
     build_target_frequency,
-    build_sample_states
+    build_weight_inputs,
+    build_frozen_features
 )
 
 from agent.policy import (
@@ -289,18 +290,193 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
         else:
             reward_subset = reward_data.copy()
 
+    # ==============================
+    # Initialize E8 Agent
+    # ==============================
+
     if use_agent:
 
-        agent = DebiasAgent(
-            hidden_dim=args.agent_hidden,
-            embedding_dim=model_joint.target_embeddings.embedding_dim,
-            max_len=args.max_len
-        ).to(device)
+        # ==================================
+        # 1. Create Frozen Baseline
+        # ==================================
+
+        frozen_model = copy.deepcopy(
+            model_joint
+        )
+
+        frozen_model.load_state_dict(
+
+            torch.load(
+                args.frozen_baseline_checkpoint,
+                map_location=device,
+                weights_only=True
+            ),
+
+            strict=True
+
+        )
+
+        # Freeze all parameters
+        frozen_model.requires_grad_(False)
+
+        frozen_model.eval()
+
+        # ==================================
+        # 2. Build Frozen Feature Cache
+        # ==================================
+
+        frozen_features = build_frozen_features(
+            frozen_model,
+            train_data,
+            args
+        )
+
+        # ==================================
+        # 3. Verify Frozen Baseline
+        # ==================================
+
+        teacher_metrics = evaluate_reward(
+            frozen_model,
+            reward_subset,
+            args,
+            popular_items,
+            tail_items,
+            random_seed=args.random_seed + 707
+        )
+
+        print(
+            "FROZEN_BASELINE_REWARD:",
+            teacher_metrics
+        )
+
+        logger.info(
+            "FROZEN_BASELINE_REWARD: %s",
+            teacher_metrics
+        )
+
+        if (
+            abs(
+                teacher_metrics['Overall_HR@10']
+                - args.reward_ref_overall
+            ) > 1e-6
+
+            or
+
+            abs(
+                teacher_metrics['Popular_HR@10']
+                - args.reward_ref_popular
+            ) > 1e-6
+        ):
+
+            message = (
+                "WARNING: frozen checkpoint reward "
+                "differs from E3 reference; "
+                "check checkpoint/split/config."
+            )
+
+            print(message)
+
+            logger.warning(message)
+
+        # Features are cached, teacher is no longer needed
+        del frozen_model
+
+        # ==================================
+        # 4. Assign Stable Training Row ID
+        # ==================================
+
+        train_data = train_data.assign(
+
+            _e8_row_id=np.arange(
+                len(train_data)
+            )
+
+        )
+
+        # ==================================
+        # 5. Initialize Joint Encoder and Policy
+        # ==================================
+
+        cuda_devices = (
+            [torch.cuda.current_device()]
+            if torch.device(device).type == 'cuda'
+            else []
+        )
+
+        with torch.random.fork_rng(
+            devices=cuda_devices
+        ):
+
+            torch.manual_seed(
+                args.random_seed + 1807
+            )
+
+            agent = DebiasAgent(
+
+                input_dim=frozen_features.size(1),
+
+                state_dim=args.state_dim,
+
+                hidden_dim=args.agent_hidden
+
+            ).to(device)
+
+        # ==================================
+        # 6. Count Trainable Parameters
+        # ==================================
+
+        parameter_counts = {
+
+            'joint_encoder': sum(
+                p.numel()
+                for p in agent.joint_encoder.parameters()
+            ),
+
+            'policy_and_head': (
+                sum(
+                    p.numel()
+                    for p in agent.policy.parameters()
+                )
+                +
+                sum(
+                    p.numel()
+                    for p in agent.weight_head.parameters()
+                )
+            ),
+
+            'total': sum(
+                p.numel()
+                for p in agent.parameters()
+                if p.requires_grad
+            )
+
+        }
+
+        message = (
+            f"E8 state_dim={agent.state_dim}, "
+            f"raw_dim={frozen_features.size(1)}, "
+            f"cached_rows={len(frozen_features)}, "
+            f"parameters={parameter_counts}, "
+            f"frozen_checkpoint="
+            f"{args.frozen_baseline_checkpoint}"
+        )
+
+        print(message)
+
+        logger.info(message)
+
+        # ==================================
+        # 7. Agent Optimizer
+        # ==================================
 
         agent_optimizer = optim.Adam(
             agent.parameters(),
             lr=args.agent_lr
         )
+
+        # ==================================
+        # 8. Reward Baseline
+        # ==================================
 
         reward_baseline = RewardBaseline(
             window=args.reward_baseline_window
@@ -311,9 +487,21 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
         )
 
         print("RL Agent Enabled")
-        print("Popular Items:", len(popular_items))
-        print("Tail Items:", len(tail_items))
-        print("Reward Samples:", len(reward_subset))
+
+        print(
+            "Popular Items:",
+            len(popular_items)
+        )
+
+        print(
+            "Tail Items:",
+            len(tail_items)
+        )
+
+        print(
+            "Reward Samples:",
+            len(reward_subset)
+        )
 
     for epoch_temp in range(epochs):
 
@@ -353,35 +541,81 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
             ).unsqueeze(1)
 
             # ==============================
-            # Step 3: NN-based Reweighting
+            # Step 3: Joint User-Item State
             # ==============================
+
             if use_agent:
-                states, eligible_mask = build_sample_states(
-                    batch_df,
-                    popular_items,
-                    tail_items,
-                    target_counter,
-                    max_frequency,
-                    device
+
+                # ==================================
+                # 1. Frequency and Tail Mask
+                # ==================================
+
+                frequency, eligible_mask = (
+                    build_weight_inputs(
+                        batch_df,
+                        tail_items,
+                        target_counter,
+                        max_frequency,
+                        device
+                    )
                 )
 
-                (
-                    sample_weights,
-                    policy_log_prob,
-                    tail_alphas
-                ) = sample_actions(
-                    agent,
-                    states,
-                    eligible_mask,
-                    seq,
-                    target.view(-1),
-                    model_joint.target_embeddings.weight,
-                    training=True
+                # ==================================
+                # 2. Get Cached Frozen Features
+                # ==================================
+
+                row_ids = torch.as_tensor(
+
+                    batch_df[
+                        '_e8_row_id'
+                    ].to_numpy(),
+
+                    dtype=torch.long
+
                 )
 
-                # Recommendation model uses detached weights.
-                # Agent is trained separately by REINFORCE.
-                batch_weights = sample_weights.detach()
+                raw_features = (
+
+                    frozen_features.index_select(
+                        0,
+                        row_ids
+                    ).to(device)
+
+                )
+
+                # ==================================
+                # 3. Per-sample Agent Decision
+                # ==================================
+
+                with torch.random.fork_rng(
+                    devices=cuda_devices
+                ):
+
+                    torch.manual_seed(
+                        args.random_seed
+                        + 1907
+                        + epoch_temp * num_batches
+                        + j
+                    )
+
+                    (
+                        batch_weights,
+                        policy_log_prob,
+                        tail_alphas
+
+                    ) = sample_actions(
+
+                        agent,
+
+                        raw_features,
+
+                        eligible_mask,
+
+                        frequency,
+
+                        training=True
+
+                    )
 
             optimizer.zero_grad()
 
@@ -553,38 +787,82 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
 
                 if j < 5 or (j + 1) % 5 == 0:
 
-                    tail_states = states[eligible_mask]
+                    alpha_mean = (
+                        tail_alphas.mean().item()
+                    )
 
-                    alpha_mean = tail_alphas.mean().item()
-                    alpha_min = tail_alphas.min().item()
-                    alpha_max = tail_alphas.max().item()
-                    alpha_std = tail_alphas.std(unbiased=False).item()
+                    alpha_min = (
+                        tail_alphas.min().item()
+                    )
 
-                    tail_mean_hpr = tail_states[:, 0].mean().item()
-                    tail_mean_f = tail_states[:, 1].mean().item()
+                    alpha_max = (
+                        tail_alphas.max().item()
+                    )
+
+                    alpha_std = (
+                        tail_alphas.std(
+                            unbiased=False
+                        ).item()
+                    )
+
+                    tail_mean_f = (
+                        frequency[eligible_mask]
+                        .mean().item()
+                    )
+
+                    extra_weight = (
+                        batch_weights - 1.0
+                    ).sum().item()
+
+                    tail_weight_mean = (
+                        batch_weights[eligible_mask]
+                        .mean().item()
+                    )
 
                     message = (
+
                         f"Epoch={epoch_temp}, "
+
                         f"Batch={j + 1}, "
+
                         f"TailSamples={tail_alphas.numel()}, "
+
                         f"AlphaMean={alpha_mean:.4f}, "
+
                         f"AlphaMin={alpha_min:.4f}, "
+
                         f"AlphaMax={alpha_max:.4f}, "
+
                         f"AlphaStd={alpha_std:.4f}, "
+
                         f"WeightMax={batch_weights.max().item():.4f}, "
+
                         f"Reward={reward:.6f}, "
+
                         f"Advantage={advantage:.6f}, "
+
                         f"PolicyLoss={policy_loss.item():.6f}, "
+
                         f"GradNorm={grad_norm.item():.6f}, "
+
                         f"Tail_HR@10={metrics['Tail_HR@10']:.4f}, "
+
                         f"Overall_HR@10={metrics['Overall_HR@10']:.4f}, "
+
                         f"Popular_HR@10={metrics['Popular_HR@10']:.4f}, "
-                        f"TailMeanHPR={tail_mean_hpr:.4f}, "
+
+                        f"ExtraWeightSum={extra_weight:.4f}, "
+
+                        f"TailWeightMean={tail_weight_mean:.4f}, "
+
                         f"TailMeanF={tail_mean_f:.4f}, "
+
                         f"WeightDelta={weight_delta:.8f}"
+
                     )
 
                     print(message)
+
                     logger.info(message)
         print('Epoch: {}'.format(epoch_temp))
         logger.info('Epoch: {}'.format(epoch_temp))
@@ -730,7 +1008,7 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
 
         torch.save(
             best_agent_state,
-            model_dir + "/agent_policy_nn.pth"
+            model_dir + f"/agent_policy_e8_{args.state_dim}.pth"
         )
 
         print("Agent Policy Saved")

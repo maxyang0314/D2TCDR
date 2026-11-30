@@ -1,191 +1,202 @@
-
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
 from torch.distributions import Beta
 
 
-class DebiasAgent(nn.Module):
-    """NN-based per-sample Tail-next reweighting policy."""
+# ==========================================
+# E8: Joint User-Item State Encoder
+# ==========================================
 
-    def __init__(self, hidden_dim=32, embedding_dim=128, max_len=8):
+class DebiasAgent(nn.Module):
+
+    def __init__(
+        self,
+        input_dim=256,
+        state_dim='8',
+        hidden_dim=32
+    ):
+
         super().__init__()
 
-        self.max_len = max_len
+        state_dim = str(state_dim)
 
-        # Learn position information in the history sequence.
-        self.position_embeddings = nn.Embedding(
-            max_len, embedding_dim
-        )
+        if state_dim not in {
+            '2', '4', '8', '16', '32', 'raw'
+        }:
 
-        # Learn how important each history item is
-        # with respect to the target item.
-        self.attention_score = nn.Sequential(
-            nn.Linear(2 * embedding_dim, hidden_dim),
-            nn.Tanh(),
-            nn.Linear(hidden_dim, 1)
-        )
-
-        # Input:
-        # HPR + Frequency + History Embedding
-        # + Target Embedding + Element-wise Interaction
-        self.encoder = nn.Sequential(
-            nn.Linear(2 + 3 * embedding_dim, hidden_dim),
-            nn.LayerNorm(hidden_dim),
-            nn.ReLU(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU()
-        )
-
-        # Continuous reweighting head
-        self.weight_head = nn.Linear(hidden_dim, 2)
-
-    def forward(
-        self,
-        states,
-        histories,
-        next_items,
-        embedding_table
-    ):
-        if (
-            histories.ndim != 2
-            or histories.size(1) > self.max_len
-        ):
             raise ValueError(
-                "histories must have shape "
-                "[batch, length <= max_len]"
+                f'Invalid state dimension: {state_dim}'
             )
 
-        next_items = next_items.view(-1)
-
-        # Use target model embeddings as features.
-        # Prevent policy gradients from directly changing
-        # the recommendation model's embedding table.
-        embedding_table = embedding_table.detach()
-
-        history_emb = F.embedding(
-            histories, embedding_table
-        )
-        next_emb = F.embedding(
-            next_items, embedding_table
+        self.state_dim = (
+            input_dim
+            if state_dim == 'raw'
+            else int(state_dim)
         )
 
-        # Position-aware attention
-        positions = torch.arange(
-            histories.size(1),
-            device=histories.device
-        )
-        position_emb = self.position_embeddings(
-            positions
-        ).unsqueeze(0)
+        # ==================================
+        # 1. Joint State Encoder
+        # ==================================
 
-        target_context = next_emb.unsqueeze(1).expand_as(
-            history_emb
-        )
+        if state_dim == 'raw':
 
-        attention_input = torch.cat(
-            [history_emb + position_emb, target_context],
-            dim=-1
-        )
+            # E8-Raw: no dimensionality reduction
+            self.joint_encoder = nn.Identity()
 
-        attention_logits = self.attention_score(
-            attention_input
-        ).squeeze(-1)
+        else:
 
-        # Ignore padding items (ID = 0).
-        valid_mask = histories.ne(0)
+            # E8-D2 / D4 / D8 / D16 / D32
+            self.joint_encoder = nn.Sequential(
 
-        attention_logits = attention_logits.masked_fill(
-            ~valid_mask, -1e4
-        )
+                nn.Linear(input_dim, 64),
+                nn.ReLU(),
 
-        attention = torch.softmax(
-            attention_logits, dim=-1
-        )
+                nn.Linear(64, 32),
+                nn.ReLU(),
 
-        attention = attention * valid_mask.to(
-            attention.dtype
-        )
+                nn.Linear(
+                    32,
+                    self.state_dim
+                )
 
-        attention = attention / attention.sum(
-            dim=-1, keepdim=True
-        ).clamp_min(1e-8)
+            )
 
-        # Attention-weighted history representation
-        history_context = (
-            attention.unsqueeze(-1) * history_emb
-        ).sum(dim=1)
+        # ==================================
+        # 2. Policy Network
+        # ==================================
 
-        # Combine numerical and embedding features.
-        features = torch.cat(
-            [
-                states,
-                history_context,
-                next_emb,
-                history_context * next_emb
-            ],
-            dim=-1
+        self.policy = nn.Sequential(
+
+            nn.Linear(
+                self.state_dim,
+                hidden_dim
+            ),
+
+            nn.LayerNorm(hidden_dim),
+
+            nn.ReLU(),
+
+            nn.Linear(
+                hidden_dim,
+                hidden_dim
+            ),
+
+            nn.ReLU()
+
         )
 
-        hidden = self.encoder(features)
-        params = self.weight_head(hidden)
+        # ==================================
+        # 3. Beta Distribution Head
+        # ==================================
 
-        concentration = F.softplus(params) + 1.0
-        a, b = concentration.unbind(dim=-1)
+        self.weight_head = nn.Linear(
+            hidden_dim,
+            2
+        )
+
+    # ======================================
+    # Forward
+    # ======================================
+
+    def forward(self, raw_features):
+
+        # Frozen features -> Compact State
+        state = self.joint_encoder(
+            raw_features.detach()
+        )
+
+        # Compact State -> Policy Hidden
+        hidden = self.policy(state)
+
+        # Beta distribution parameters
+        a, b = (
+            F.softplus(
+                self.weight_head(hidden)
+            ) + 1.0
+        ).unbind(dim=-1)
 
         return Beta(a, b)
 
 
+# ==========================================
+# Per-sample Action Sampling
+# ==========================================
+
 def sample_actions(
     agent,
-    states,
+    raw_features,
     eligible_mask,
-    histories,
-    next_items,
-    embedding_table,
+    frequency,
     training=True
 ):
+
+    # Default weight = 1
     sample_weights = torch.ones(
-        states.size(0),
-        dtype=states.dtype,
-        device=states.device
+        raw_features.size(0),
+        dtype=raw_features.dtype,
+        device=raw_features.device
     )
 
-    tail_indices = torch.where(eligible_mask)[0]
+    # Identify Tail-next Samples
+    tail_indices = torch.where(
+        eligible_mask
+    )[0]
 
+    # No Tail Sample in current batch
     if tail_indices.numel() == 0:
+
         return (
             sample_weights,
             None,
-            states.new_empty((0,))
+            raw_features.new_empty((0,))
         )
 
-    # Only Tail-next samples receive agent actions.
+    # Per-sample Beta distribution
     distribution = agent(
-        states[tail_indices],
-        histories[tail_indices],
-        next_items.view(-1)[tail_indices],
-        embedding_table
+        raw_features[tail_indices]
     )
 
+    # ======================================
+    # Training: sample alpha
+    # ======================================
+
     if training:
+
         alphas = distribution.sample().clamp(
-            1e-6, 1.0 - 1e-6
+            1e-6,
+            1.0 - 1e-6
         )
+
         log_prob = distribution.log_prob(
             alphas
         ).mean()
+
+    # ======================================
+    # Deterministic action, if needed
+    # ======================================
+
     else:
+
         alphas = distribution.mean
+
         log_prob = None
 
-    # NN determines the reweighting strength directly.
-    # Tail weight: 1 to 2
-    # Other samples: weight 1
-    sample_weights[tail_indices] = 1.0 + alphas
+    # ======================================
+    # Loss Reweighting
+    # ======================================
+
+    sample_weights[tail_indices] = (
+        1.0
+        + alphas.detach()
+        * (
+            1.0 - frequency[tail_indices]
+        )
+    )
 
     return (
-        sample_weights,
+        sample_weights.detach(),
         log_prob,
         alphas.detach()
     )
