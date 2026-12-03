@@ -163,3 +163,40 @@ def build_frozen_features(
         chunks,
         dim=0
     )
+
+def build_hpr(batch_df, popular_items, device):
+    """
+    Historical Popular Ratio (HPR).
+    Same definition as the original Agent.
+    """
+
+    hpr_values = []
+
+    for history in batch_df['seq']:
+
+        # Remove padding items
+        valid_history = [
+            int(item)
+            for item in history
+            if int(item) != 0
+        ]
+
+        # Historical Popular Ratio
+        if valid_history:
+
+            hpr = sum(
+                item in popular_items
+                for item in valid_history
+            ) / len(valid_history)
+
+        else:
+
+            hpr = 0.0
+
+        hpr_values.append(hpr)
+
+    return torch.tensor(
+        hpr_values,
+        dtype=torch.float32,
+        device=device
+    )

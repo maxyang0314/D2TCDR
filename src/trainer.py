@@ -10,7 +10,8 @@ from collections import Counter
 from agent.state import (
     build_target_frequency,
     build_weight_inputs,
-    build_frozen_features
+    build_frozen_features,
+    build_hpr
 )
 
 from agent.policy import (
@@ -417,7 +418,9 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
 
                 state_dim=args.state_dim,
 
-                hidden_dim=args.agent_hidden
+                hidden_dim=args.agent_hidden,
+
+                use_hpr_f=args.use_hpr_f
 
             ).to(device)
 
@@ -453,12 +456,13 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
         }
 
         message = (
-            f"E8 state_dim={agent.state_dim}, "
+            f"use_hpr_f={args.use_hpr_f}, "
+            f"embedding_dim={agent.state_dim}, "
+            f"policy_state_dim={agent.policy_state_dim}, "
             f"raw_dim={frozen_features.size(1)}, "
             f"cached_rows={len(frozen_features)}, "
             f"parameters={parameter_counts}, "
-            f"frozen_checkpoint="
-            f"{args.frozen_baseline_checkpoint}"
+            f"frozen_checkpoint={args.frozen_baseline_checkpoint}"
         )
 
         print(message)
@@ -541,7 +545,7 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
             ).unsqueeze(1)
 
             # ==============================
-            # Step 3: Joint User-Item State
+            # Step 3: Hybrid User-Item State
             # ==============================
 
             if use_agent:
@@ -561,17 +565,26 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
                 )
 
                 # ==================================
-                # 2. Get Cached Frozen Features
+                # 2. Historical Popular Ratio
+                # ==================================
+
+                hpr = (
+                    build_hpr(
+                        batch_df,
+                        popular_items,
+                        device
+                    )
+                    if args.use_hpr_f
+                    else None
+                )
+
+                # ==================================
+                # 3. Get Frozen User-Item Features
                 # ==================================
 
                 row_ids = torch.as_tensor(
-
-                    batch_df[
-                        '_e8_row_id'
-                    ].to_numpy(),
-
+                    batch_df['_e8_row_id'].to_numpy(),
                     dtype=torch.long
-
                 )
 
                 raw_features = (
@@ -584,7 +597,7 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
                 )
 
                 # ==================================
-                # 3. Per-sample Agent Decision
+                # 4. Per-sample Agent Decision
                 # ==================================
 
                 with torch.random.fork_rng(
@@ -613,9 +626,55 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
 
                         frequency,
 
-                        training=True
+                        training=True,
+
+                        hpr=hpr
 
                     )
+
+                # ==================================
+                # 5. Policy Distribution Diagnostics
+                # ==================================
+
+                if (
+                    eligible_mask.any()
+                    and (j < 5 or (j + 1) % 5 == 0)
+                ):
+
+                    with torch.no_grad():
+
+                        distribution = agent(
+
+                            raw_features[eligible_mask],
+
+                            hpr=(
+                                None
+                                if hpr is None
+                                else hpr[eligible_mask]
+                            ),
+
+                            frequency=frequency[eligible_mask]
+
+                        )
+
+                        policy_mean = distribution.mean
+
+                        policy_mean_mean = (
+                            policy_mean.mean().item()
+                        )
+
+                        policy_mean_std = (
+                            policy_mean.std(
+                                unbiased=False
+                            ).item()
+                        )
+
+                        policy_concentration = (
+
+                            distribution.concentration1
+                            + distribution.concentration0
+
+                        ).mean().item()
 
             optimizer.zero_grad()
 
@@ -835,6 +894,12 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
 
                         f"AlphaStd={alpha_std:.4f}, "
 
+                        f"PolicyMeanMean={policy_mean_mean:.6f}, "
+
+                        f"PolicyMeanStd={policy_mean_std:.6f}, "
+                        
+                        f"PolicyConcentration={policy_concentration:.6f}, "
+
                         f"WeightMax={batch_weights.max().item():.4f}, "
 
                         f"Reward={reward:.6f}, "
@@ -1007,10 +1072,16 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
         )
 
         torch.save(
-            best_agent_state,
-            model_dir + f"/agent_policy_e8_{args.state_dim}.pth"
-        )
 
+            best_agent_state,
+
+            model_dir + (
+                f"/agent_policy_e9_{args.state_dim}_hpr_f.pth"
+                if args.use_hpr_f
+                else f"/agent_policy_e8_{args.state_dim}.pth"
+            )
+
+        )
         print("Agent Policy Saved")
 
     # ==============================

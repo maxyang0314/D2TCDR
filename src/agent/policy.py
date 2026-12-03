@@ -6,7 +6,7 @@ from torch.distributions import Beta
 
 
 # ==========================================
-# E8: Joint User-Item State Encoder
+# E8 / E9: User-Item State Encoder
 # ==========================================
 
 class DebiasAgent(nn.Module):
@@ -15,7 +15,8 @@ class DebiasAgent(nn.Module):
         self,
         input_dim=256,
         state_dim='8',
-        hidden_dim=32
+        hidden_dim=32,
+        use_hpr_f=False
     ):
 
         super().__init__()
@@ -30,30 +31,43 @@ class DebiasAgent(nn.Module):
                 f'Invalid state dimension: {state_dim}'
             )
 
+        # ==================================
+        # 1. Joint Embedding Dimension
+        # ==================================
+
         self.state_dim = (
             input_dim
             if state_dim == 'raw'
             else int(state_dim)
         )
 
+        # Enable hybrid state
+        self.use_hpr_f = bool(use_hpr_f)
+
+        # Final Policy State Dimension
+        self.policy_state_dim = (
+            self.state_dim
+            + (2 if self.use_hpr_f else 0)
+        )
+
         # ==================================
-        # 1. Joint State Encoder
+        # 2. Joint State Encoder
         # ==================================
 
         if state_dim == 'raw':
 
-            # E8-Raw: no dimensionality reduction
             self.joint_encoder = nn.Identity()
 
         else:
 
-            # E8-D2 / D4 / D8 / D16 / D32
             self.joint_encoder = nn.Sequential(
 
                 nn.Linear(input_dim, 64),
+
                 nn.ReLU(),
 
                 nn.Linear(64, 32),
+
                 nn.ReLU(),
 
                 nn.Linear(
@@ -64,13 +78,13 @@ class DebiasAgent(nn.Module):
             )
 
         # ==================================
-        # 2. Policy Network
+        # 3. Policy Network
         # ==================================
 
         self.policy = nn.Sequential(
 
             nn.Linear(
-                self.state_dim,
+                self.policy_state_dim,
                 hidden_dim
             ),
 
@@ -88,7 +102,7 @@ class DebiasAgent(nn.Module):
         )
 
         # ==================================
-        # 3. Beta Distribution Head
+        # 4. Beta Distribution Head
         # ==================================
 
         self.weight_head = nn.Linear(
@@ -100,21 +114,61 @@ class DebiasAgent(nn.Module):
     # Forward
     # ======================================
 
-    def forward(self, raw_features):
+    def forward(
+        self,
+        raw_features,
+        hpr=None,
+        frequency=None
+    ):
 
-        # Frozen features -> Compact State
+        # ==================================
+        # 1. Learn Compact User-Item State
+        # ==================================
+
         state = self.joint_encoder(
             raw_features.detach()
         )
 
-        # Compact State -> Policy Hidden
+        # ==================================
+        # 2. E9: Add HPR and F
+        # ==================================
+
+        if self.use_hpr_f:
+
+            if hpr is None or frequency is None:
+
+                raise ValueError(
+                    "Hybrid state requires HPR and F"
+                )
+
+            state = torch.cat(
+
+                [
+                    state,
+                    hpr.detach().reshape(-1, 1),
+                    frequency.detach().reshape(-1, 1)
+                ],
+
+                dim=-1
+
+            )
+
+        # ==================================
+        # 3. Policy Network
+        # ==================================
+
         hidden = self.policy(state)
 
-        # Beta distribution parameters
+        # ==================================
+        # 4. Beta Distribution
+        # ==================================
+
         a, b = (
+
             F.softplus(
                 self.weight_head(hidden)
             ) + 1.0
+
         ).unbind(dim=-1)
 
         return Beta(a, b)
@@ -129,22 +183,28 @@ def sample_actions(
     raw_features,
     eligible_mask,
     frequency,
-    training=True
+    training=True,
+    hpr=None
 ):
 
     # Default weight = 1
+
     sample_weights = torch.ones(
         raw_features.size(0),
         dtype=raw_features.dtype,
         device=raw_features.device
     )
 
-    # Identify Tail-next Samples
+    # ======================================
+    # 1. Identify Tail-next Samples
+    # ======================================
+
     tail_indices = torch.where(
         eligible_mask
     )[0]
 
-    # No Tail Sample in current batch
+    # No Tail-next Samples
+
     if tail_indices.numel() == 0:
 
         return (
@@ -153,13 +213,26 @@ def sample_actions(
             raw_features.new_empty((0,))
         )
 
-    # Per-sample Beta distribution
+    # ======================================
+    # 2. Generate Per-sample Distribution
+    # ======================================
+
     distribution = agent(
-        raw_features[tail_indices]
+
+        raw_features[tail_indices],
+
+        hpr=(
+            None
+            if hpr is None
+            else hpr[tail_indices]
+        ),
+
+        frequency=frequency[tail_indices]
+
     )
 
     # ======================================
-    # Training: sample alpha
+    # 3. Sample Continuous Action
     # ======================================
 
     if training:
@@ -173,10 +246,6 @@ def sample_actions(
             alphas
         ).mean()
 
-    # ======================================
-    # Deterministic action, if needed
-    # ======================================
-
     else:
 
         alphas = distribution.mean
@@ -184,15 +253,15 @@ def sample_actions(
         log_prob = None
 
     # ======================================
-    # Loss Reweighting
+    # 4. Loss Reweighting
     # ======================================
 
     sample_weights[tail_indices] = (
+
         1.0
         + alphas.detach()
-        * (
-            1.0 - frequency[tail_indices]
-        )
+        * (1.0 - frequency[tail_indices])
+
     )
 
     return (

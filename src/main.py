@@ -41,6 +41,7 @@ parser.add_argument('--agent_enabled', type=int, default=0, choices=[0, 1])
 parser.add_argument('--agent_lr', type=float, default=0.0001)
 parser.add_argument('--agent_hidden', type=int, default=32)
 parser.add_argument('--state_dim', type=str, default='8', choices=['2', '4', '8', '16', '32', 'raw'])
+parser.add_argument('--use_hpr_f', type=int, default=0, choices=[0, 1])
 parser.add_argument('--frozen_baseline_checkpoint', type=str, default=None, help='Agent-disabled target checkpoint used for state extraction')
 # ==============================
 # Reward Settings
@@ -353,16 +354,20 @@ def main(args):
     )
 
     target_model_path = (
-        "./saved_model/"
-        + args.s_dataset
-        + "_"
-        + args.t_dataset
-        + (
-            f"/target_model_e8_{args.state_dim}.pth"
-            if args.agent_enabled
-            else "/target_model.pth"
+    "./saved_model/"
+    + args.s_dataset
+    + "_"
+    + args.t_dataset
+    + (
+        (
+            f"/target_model_e9_{args.state_dim}_hpr_f.pth"
+            if args.use_hpr_f
+            else f"/target_model_e8_{args.state_dim}.pth"
         )
+        if args.agent_enabled
+        else "/target_model.pth"
     )
+)
 
     # Avoid overwriting Frozen Baseline
     if (
