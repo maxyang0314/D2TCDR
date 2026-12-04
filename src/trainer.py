@@ -11,7 +11,8 @@ from agent.state import (
     build_target_frequency,
     build_weight_inputs,
     build_frozen_features,
-    build_hpr
+    build_hpr,
+    build_source_context
 )
 
 from agent.policy import (
@@ -232,7 +233,7 @@ def hrs_and_ndcgs_k(scores, labels, ks):
         metrics['NDCG@%d' % k] = ndcg_temp
     return metrics  
 
-def model_train(train_data, val_data, test_data, con_data, model_joint, args, logger, pretrain_flag, reward_data=None):
+def model_train(train_data, val_data, test_data, con_data, model_joint, args, logger, pretrain_flag, reward_data=None, source_train_data=None):
     epochs = args.epochs
     device = args.device
     metric_ks = args.metric_ks
@@ -322,7 +323,7 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
 
         frozen_model.eval()
 
-        # ==================================
+       # ==================================
         # 2. Build Frozen Feature Cache
         # ==================================
 
@@ -330,6 +331,61 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
             frozen_model,
             train_data,
             args
+        )
+
+        print(
+            "TARGET_FEATURE_SHAPE:",
+            tuple(frozen_features.shape)
+        )
+
+        # ==================================
+        # E10 / E11: Add Source Context
+        # ==================================
+
+        if args.source_context != 'off':
+
+            if source_train_data is None:
+                raise ValueError(
+                    "Source Training Data is required."
+                )
+
+            source_features = build_source_context(
+                frozen_model,
+                source_train_data,
+                train_data,
+                args
+            )
+
+            if (
+                len(source_features)
+                != len(frozen_features)
+            ):
+                raise RuntimeError(
+                    "Source and Target feature rows "
+                    "do not match."
+                )
+
+            if (
+                source_features.size(1)
+                != args.hidden_size
+            ):
+                raise RuntimeError(
+                    "Unexpected Source feature dimension."
+                )
+
+            frozen_features = torch.cat(
+                [
+                    frozen_features,
+                    source_features
+                ],
+                dim=-1
+            )
+
+            del source_features
+
+        print(
+            "FINAL_FROZEN_FEATURE_SHAPE:",
+            tuple(frozen_features.shape)
         )
 
         # ==================================
@@ -1072,16 +1128,11 @@ def model_train(train_data, val_data, test_data, con_data, model_joint, args, lo
         )
 
         torch.save(
-
             best_agent_state,
-
-            model_dir + (
-                f"/agent_policy_e9_{args.state_dim}_hpr_f.pth"
-                if args.use_hpr_f
-                else f"/agent_policy_e8_{args.state_dim}.pth"
-            )
-
+            model_dir
+            + f"/agent_policy_{args.agent_experiment_tag}.pth"
         )
+
         print("Agent Policy Saved")
 
     # ==============================

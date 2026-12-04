@@ -42,6 +42,13 @@ parser.add_argument('--agent_lr', type=float, default=0.0001)
 parser.add_argument('--agent_hidden', type=int, default=32)
 parser.add_argument('--state_dim', type=str, default='8', choices=['2', '4', '8', '16', '32', 'raw'])
 parser.add_argument('--use_hpr_f', type=int, default=0, choices=[0, 1])
+# ==================================
+# E10 / E11: Source Context Settings
+# ==================================
+parser.add_argument('--source_context', type=str, default='off', choices=['off','related','shuffled'])
+parser.add_argument('--source_temperature', type=float, default=0.1)
+parser.add_argument('--source_bank_size', type=int, default=0)
+parser.add_argument('--source_chunk_size', type=int, default=4096)
 parser.add_argument('--frozen_baseline_checkpoint', type=str, default=None, help='Agent-disabled target checkpoint used for state extraction')
 # ==============================
 # Reward Settings
@@ -71,6 +78,47 @@ parser.add_argument('--patience', type=int, default=2, help='the number of epoch
 parser.add_argument('--description', type=str, default='Diffu_norm_score', help='Model brief introduction')
 args = parser.parse_args()
 
+# ==================================
+# Experiment Tag
+# ==================================
+
+if args.source_bank_size < 0:
+    parser.error(
+        "source_bank_size must be >= 0"
+    )
+
+if args.source_context != 'off':
+
+    if not args.agent_enabled:
+        parser.error(
+            "Source Context requires Agent."
+        )
+
+    args.agent_experiment_tag = (
+        f"e11_{args.state_dim}_hpr_f"
+        if args.use_hpr_f
+        else f"e10_{args.state_dim}"
+    )
+
+    if args.source_context == 'shuffled':
+
+        args.agent_experiment_tag += (
+            "_shuffled"
+        )
+
+    if args.source_bank_size > 0:
+
+        args.agent_experiment_tag += (
+            f"_n{args.source_bank_size}"
+        )
+
+else:
+
+    args.agent_experiment_tag = (
+        f"e9_{args.state_dim}_hpr_f"
+        if args.use_hpr_f
+        else f"e8_{args.state_dim}"
+    )
 
 if not os.path.exists(args.log_file):
     os.makedirs(args.log_file)
@@ -350,24 +398,18 @@ def main(args):
         args,
         logger,
         pretrain_flag,
-        reward_data=t_reward_data
+        reward_data=t_reward_data,
+        source_train_data=s_tra_data
     )
 
     target_model_path = (
-    "./saved_model/"
-    + args.s_dataset
-    + "_"
-    + args.t_dataset
-    + (
-        (
-            f"/target_model_e9_{args.state_dim}_hpr_f.pth"
-            if args.use_hpr_f
-            else f"/target_model_e8_{args.state_dim}.pth"
+        model_dir
+        + (
+            f"/target_model_{args.agent_experiment_tag}.pth"
+            if args.agent_enabled
+            else "/target_model.pth"
         )
-        if args.agent_enabled
-        else "/target_model.pth"
     )
-)
 
     # Avoid overwriting Frozen Baseline
     if (
